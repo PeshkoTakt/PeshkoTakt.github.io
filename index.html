@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="bg" data-theme="light">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sudoku Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header class="app-header">
+
+    <div class="header-left">
+
+        <h1>
+
+            <i class="fa-solid fa-table-cells"></i>
+
+            SUDOKU<span>PRO</span>
+
+        </h1>
+
+        <div class="streak-badge">
+
+            <i class="fa-solid fa-fire"></i>
+
+            <span id="streak-count">1</span>
+
+            ден
+
+        </div>
+
+    </div>
+
+    <div class="header-right">
+
+        <button id="theme-toggle" class="btn-icon">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+
+        <button id="btn-tutorial" class="btn-secondary">
+
+            <i class="fa-solid fa-book-open"></i>
+
+            Правила
+
+        </button>
+
+    </div>
+
+</header>
+
+<main class="game-container">
+
+<section class="game-area">
+
+<div class="status-bar">
+
+<div class="status-item">
+
+<label class="label">
+
+Вариант
+
+</label>
+
+<select id="variant-select" class="custom-select">
+
+<option value="classic">
+
+Класическо
+
+</option>
+
+<option value="mini">
+
+Mini Sudoku
+
+</option>
+
+<option value="killer">
+
+Killer Sudoku
+
+</option>
+
+<option value="whispers">
+
+German Whispers
+
+</option>
+
+</select>
+
+</div>
+
+<div class="status-item">
+
+<label class="label">
+
+Трудност
+
+</label>
+
+<select id="difficulty-select" class="custom-select">
+
+<option value="easy">
+
+Лесно
+
+</option>
+
+<option value="medium">
+
+Средно
+
+</option>
+
+<option value="hard">
+
+Трудно
+
+</option>
+
+</select>
+
+</div>
+
+<div class="status-item">
+
+<label class="label">
+
+Време
+
+</label>
+
+<div id="timer" class="value">
+
+00:00
+
+</div>
+
+<button id="btn-pause" class="btn-pause-icon">
+
+<i class="fa-solid fa-pause"></i>
+
+</button>
+
+</div>
+
+<div class="status-item">
+
+<label class="label">
+
+Точки
+
+</label>
+
+<div id="score" class="value">
+
+0
+
+</div>
+
+</div>
+
+<div class="status-item">
+
+<label class="label">
+
+Грешки
+
+</label>
+
+<div id="mistakes" class="value text-danger">
+
+0/3
+
+</div>
+
+</div>
+
+</div>
+
+<div class="sudoku-board-wrapper">
+
+<div id="sudoku-board" class="sudoku-board">
+
+</div>
+
+<div id="pause-overlay" class="overlay hidden">
+
+<div class="overlay-content">
+
+<i class="fa-solid fa-play play-big"></i>
+
+<p>
+
+Играта е на пауза
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="game-controls">
+
+<button id="btn-undo" class="control-btn">
+
+<i class="fa-solid fa-rotate-left"></i>
+
+<span>
+
+Undo
+
+</span>
+
+</button>
+
+<button id="btn-erase" class="control-btn">
+
+<i class="fa-solid fa-eraser"></i>
+
+<span>
+
+Erase
+
+</span>
+
+</button>
+
+<button id="btn-notes" class="control-btn">
+
+<i class="fa-solid fa-pen"></i>
+
+<span class="badge-status">
+
+OFF
+
+</span>
+
+<span>
+
+Notes
+
+</span>
+
+</button>
+
+<button id="btn-hint" class="control-btn">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+<span id="hint-count" class="badge-count">
+
+3
+
+</span>
+
+<span>
+
+Hint
+
+</span>
+
+</button>
+
+</div>
+
+<div class="number-pad">
+
+<button class="num-btn" data-num="1">1</button>
+<button class="num-btn" data-num="2">2</button>
+<button class="num-btn" data-num="3">3</button>
+<button class="num-btn" data-num="4">4</button>
+<button class="num-btn" data-num="5">5</button>
+<button class="num-btn" data-num="6">6</button>
+<button class="num-btn" data-num="7">7</button>
+<button class="num-btn" data-num="8">8</button>
+<button class="num-btn" data-num="9">9</button>
+
+</div>
+
+<div class="action-buttons">
+
+<button id="btn-reset" class="btn-danger">
+
+<i class="fa-solid fa-arrow-rotate-right"></i>
+
+Рестарт
+
+</button>
+
+<button id="btn-new-game" class="btn-primary">
+
+<i class="fa-solid fa-plus"></i>
+
+Нова игра
+
+</button>
+
+</div>
+
+</section>
+<aside class="sidebar">
+
+<div class="card dashboard-card">
+
+<h3>
+
+<i class="fa-solid fa-trophy text-gold"></i>
+
+Твоят рекорд
+
+</h3>
+
+<div class="best-score-box">
+
+<span id="best-score" class="font-numeric">
+
+0
+
+</span>
+
+<p>
+
+Най-добър резултат
+
+</p>
+
+</div>
+
+</div>
+
+<div class="card leaderboard-card">
+
+<h3>
+
+<i class="fa-solid fa-ranking-star"></i>
+
+Топ Играчи
+
+</h3>
+
+<ol class="leaderboard-list">
+
+<li>
+
+<span class="rank">1</span>
+
+<span class="name">СудокуМайстор</span>
+
+<span class="points">2450 т.</span>
+
+</li>
+
+<li>
+
+<span class="rank">2</span>
+
+<span class="name">Иван_99</span>
+
+<span class="points">1890 т.</span>
+
+</li>
+
+<li>
+
+<span class="rank">3</span>
+
+<span class="name">Гениус</span>
+
+<span class="points">1520 т.</span>
+
+</li>
+
+</ol>
+
+</div>
+
+<div class="card rules-card">
+
+<h3>
+
+<i class="fa-solid fa-circle-info"></i>
+
+Описание
+
+</h3>
+
+<p id="variant-description">
+
+Изберете вариант на судоку.
+
+</p>
+
+</div>
+
+</aside>
+
+</main>
+
+<div id="tutorial-modal" class="modal hidden">
+
+<div class="modal-content">
+
+<span class="close-modal">
+
+&times;
+
+</span>
+
+<h2>
+
+Правила
+
+</h2>
+
+<div class="tutorial-body">
+
+<h3>
+
+Класическо Судоку
+
+</h3>
+
+<p>
+
+Попълнете всяка колона, ред и квадрат 3×3 с числата от 1 до 9.
+
+</p>
+
+<hr>
+
+<h3>
+
+Mini Sudoku
+
+</h3>
+
+<p>
+
+Мини судоку е по-кратка и лесна версия на класическата игра, подходяща за начинаещи или за бърза логическа тренировка. Целта е да се попълни малка решетка с числа, без повторения в редовете, колоните и отделните блокове.
+
+</p>
+
+<hr>
+
+<h3>
+
+Killer Sudoku
+
+</h3>
+
+<p>
+
+Killer Sudoku комбинира правилата на класическото судоку с елементи на смятане. Освен че числата не трябва да се повтарят в редове, колони и блокове, групите от клетки трябва да дават точно определена сума.
+
+</p>
+
+<hr>
+
+<h3>
+
+German Whispers
+
+</h3>
+
+<p>
+
+German Whisper Sudoku е интересен вариант на судоку, при който между свързаните клетки има специални линии. Числата в съседни клетки по тези линии трябва да се различават с поне 5, което добавя ново ниво на логика и предизвикателство.
+
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="js/config.js"></script>
+
+<script src="js/solver.js"></script>
+
+<script src="js/generator.js"></script>
+
+<script src="js/timer.js"></script>
+
+<script src="js/renderer.js"></script>
+
+<script src="js/input.js"></script>
+
+<script src="js/variants.js"></script>
+
+<script src="js/storage.js"></script>
+
+<script src="js/game.js"></script>
+
+</body>
+
+</html> 
